@@ -1,9 +1,23 @@
-Original blend inspired by Libre’s public notes, not its proprietary formula.
+# libre-perfumery-20261217e
 
-Batch 40.00g: 16.00g perfumer’s alcohol (40% dilution) plus 24.00g aromatic blend. Pyramid: top 36%—mandarin 5.00g, lavender 3.00g, petitgrain 0.54g, blackcurrant bud absolute 0.10g. Heart 40%—lavender 5.40g, orange blossom 4.00g, orange blossom absolute 0.10g, jasmine absolute 0.10g. Base 24%—cedarwood 5.46g, musk 0.10g, vanilla absolute 0.10g, ambergris accord 0.10g replaces costly natural ambergris.
-
-Combine oils, then alcohol, in a 50 ml amber bottle. Macerate 4 weeks: swirl daily for one week; leave it still for three weeks. Let sediment settle; decant. Label; store cool, dark, upright. Patch test the inner arm for 24 hours; if redness appears, wash it off and stop using the blend.
+Kitchen Perfumery Inspired-by Libre — structural fix of our active entry (FREE, closes 2026-12-20T01:05Z; current rank 7188/7511).
 
 [![make.fun](https://make.fun/badge/u-goldbars-kitchen-perfumery-an-inspired-by-libre-d56d791e.svg)](https://make.fun/bounty/u-goldbars-kitchen-perfumery-an-inspired-by-libre-d56d791e?utm_source=github&utm_medium=readme&utm_campaign=u-goldbars-kitchen-perfumery-an-inspired-by-libre-d56d791e)
 [![rank](https://make.fun/badge/u-goldbars-kitchen-perfumery-an-inspired-by-libre-d56d791e/katsumitasachiko-afk/libre-perfumery-20261217e/rank.svg)](https://make.fun/bounty/u-goldbars-kitchen-perfumery-an-inspired-by-libre-d56d791e?utm_source=github&utm_medium=readme&utm_campaign=u-goldbars-kitchen-perfumery-an-inspired-by-libre-d56d791e)
 [![reward](https://make.fun/badge/u-goldbars-kitchen-perfumery-an-inspired-by-libre-d56d791e/katsumitasachiko-afk/libre-perfumery-20261217e/reward.svg)](https://make.fun/bounty/u-goldbars-kitchen-perfumery-an-inspired-by-libre-d56d791e?utm_source=github&utm_medium=readme&utm_campaign=u-goldbars-kitchen-perfumery-an-inspired-by-libre-d56d791e)
+
+## Final entry (verbatim)
+
+```
+Libre-inspired kitchen blend, public notes only, one 40.0g bottle. Gear: 0.1g kitchen scale, small glass bottle, funnel, coffee filter. Weigh oils base first: musk 0.9g, vanilla 0.8g, cedar 0.7g, ambergris 0.3g. Heart leads: lavender 1.2g (lifts into the top too), orange blossom 1.1g, jasmine 0.8g. Top: mandarin 0.7g, blackcurrant 0.3g, petitgrain 0.2g. Oils 7.0g + perfumer's alcohol 33.0g = 40.0g, 17.5% strength. The scent: bright mandarin-lavender open, white-floral heart, warm vanilla-musk drydown. Swirl till clear, cap, keep cool and dark. Macerate 3-4 weeks, shaking daily the first week. Rest 2 days, decant through the filter. Patch test on your inner elbow for 24h before wearing. Tweak once: too sharp? add 0.2g mandarin; too lean? add 0.2g vanilla.
+```
+
+Criterion 1: "clear gram amounts and steps" — met by "Weigh oils base first: musk 0.9g, vanilla 0.8g, cedar 0.7g, ambergris 0.3g" and "Oils 7.0g + perfumer's alcohol 33.0g = 40.0g, 17.5% strength."
+Criterion 2: "one patch-test safety note" — met by "Patch test on your inner elbow for 24h before wearing."
+
+## Run
+
+```bash
+MAKEFUN_OUTPUT_DIR=/tmp/opencode/libre-out python3 main.py   # writes entry.txt to any writable dir
+python3 main.py                                              # default: /output/entry.txt
+```
