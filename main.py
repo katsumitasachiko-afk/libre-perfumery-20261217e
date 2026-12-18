@@ -1,10 +1,17 @@
 """Builds entry.txt for the Kitchen Perfumery Inspired-by Libre competition.
 
-Stdlib only. Deterministic: identical bytes on every run.
-Writes to $MAKEFUN_OUTPUT_DIR/entry.txt (default /output), creating the directory.
+The deliverable is the fixed ENTRY text below. Stdlib only, no network, no
+randomness: every run emits byte-identical output. The entry length is
+checked against the competition gate (GATE_MIN-GATE_MAX chars) before any
+file is written, and reported after, so a gate violation can never produce
+an invalid or partial entry.txt. Output goes to $MAKEFUN_OUTPUT_DIR/entry.txt
+(default /output); the directory is created if missing, and a relative
+MAKEFUN_OUTPUT_DIR resolves against main.py's own directory, not the cwd.
 """
 
 import os
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 GATE_MIN = 1
 GATE_MAX = 800
@@ -24,16 +31,25 @@ ENTRY = (
     "Tweak once: too sharp? add 0.2g mandarin; too lean? add 0.2g vanilla."
 )
 
+def resolve_out_dir() -> str:
+    """Return the output directory, resolving a relative MAKEFUN_OUTPUT_DIR
+    against the script's own location instead of the caller's working
+    directory, so the run behaves identically from any cwd."""
+    raw = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    if not os.path.isabs(raw):
+        raw = os.path.join(SCRIPT_DIR, raw)
+    return os.path.normpath(raw)
+
+
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    n = len(ENTRY)
+    assert GATE_MIN <= n <= GATE_MAX, f"gate violation before write: {n} chars"
+    out_dir = resolve_out_dir()
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(ENTRY)
-    n = len(ENTRY)
     print(f"wrote {path}: {n} chars (gate {GATE_MIN}-{GATE_MAX})")
-    if not GATE_MIN <= n <= GATE_MAX:
-        raise SystemExit(f"gate violation: {n} chars")
 
 if __name__ == "__main__":
     main()
